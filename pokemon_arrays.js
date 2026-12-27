@@ -1111,16 +1111,17 @@ function remodeArrays() {
 			"PIKACHU_12": 2,
 			"PIKACHU_13": 2,
 			"PIKACHU_14": 2,
-			"PIKACHU_15": 2
+			"PIKACHU_15": 2,
+			"PIKACHU_16": 2
 		},
 		GrassGirl: {
 			"ODDISH": 3,
-			"GLOOM": 3,
-			"VILEPLUME": 1,
+			"GLOOM_female": 3,
+			"VILEPLUME_female": 1,
 			"BELLOSSOM": 1,
 			"BUDEW": 3,
-			"ROSELIA": 1,
-			"ROSERADE": 1,
+			"ROSELIA_female": 1,
+			"ROSERADE_female": 1,
 			"CHERUBI": 4,
 			"CHERRIM": 3,
 			"CHERRIM_1": 1,
@@ -1169,7 +1170,10 @@ function remodeArrays() {
 			if(MODE.SITE >= categoryMap[a][k]) {
 				arrays[a].push(k);
 				if(MODE.SITE == MODE.SILLY && keyToMonData(k).is_fs) {
-					arrays[a].push(k+"_female");
+					alt = k + "_female";
+					if(a == "GrassGirl")
+						alt = k.replace("_female", "")
+					arrays[a].push(alt);
 				}
 			}
 		}
