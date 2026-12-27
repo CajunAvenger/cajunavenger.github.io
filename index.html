@@ -474,8 +474,21 @@ canvas {
   top: 1705px;
   left: 1497px;
 }
+#btnFavBg {
+	z-index: 4;
+	position: absolute;
+	top: 1090px;
+	left: 2200px;
+}
 .clickable {
 	cursor: pointer;
+}
+#gold-bg-cover {
+	position: absolute;
+	z-index: 1;
+	left: 2178px;
+	top: 991px;
+	display: none;
 }
 </style>
 <!--
@@ -590,7 +603,7 @@ canvas {
 			deleteCookie("shiny");
 		}
 		for(var g=0; g<=TYPE_FAV; g++) {
-			let max = GENERATION_FAV;
+			var max = GENERATION_FAV;
 			if(g == 0)
 				max = MAX_BOX;
 			for(var t=0; t<=max; t++) {
@@ -774,7 +787,7 @@ canvas {
 				currently_filtering = [];
 			}
 		}
-		let cancel_filter = (currently_filtering == null);
+		var cancel_filter = (currently_filtering == null);
 		if(!cancel_filter && currently_selecting && type == currently_selecting[1] && currently_filtering.length == 0)
 			cancel_filter = true;
 		if(currently_selecting != null && cancel_filter) {
@@ -790,7 +803,7 @@ canvas {
 		if(currently_filtering?.length == 0) {
 			// show types
 			currently_previewing = type_order.filter(e => e);
-			let cur = choices[currently_selecting[0]][currently_selecting[1]];
+			var cur = choices[currently_selecting[0]][currently_selecting[1]];
 			if(cur) {
 				currently_previewing.push(cur);
 			}else{
@@ -800,7 +813,7 @@ canvas {
 		else if(currently_filtering?.length == 1) {
 			// show gen
 			currently_previewing = gen_order.filter(e => e);
-			let cur = choices[currently_selecting[0]][currently_selecting[1]];
+			var cur = choices[currently_selecting[0]][currently_selecting[1]];
 			if(cur) {
 				currently_previewing.push(cur);
 			}else{
@@ -809,9 +822,9 @@ canvas {
 		}
 		else if(currently_filtering?.length == 2) {
 			// show mons
-			let category = currently_filtering[0];
-			let generation = currently_filtering[1];
-			let gendex = gen_order.indexOf(generation)+1;
+			var category = currently_filtering[0];
+			var generation = currently_filtering[1];
+			var gendex = gen_order.indexOf(generation)+1;
 			if(category == "Favorite" && generation == "Favorite") {
 				currently_previewing = [choices[TYPE_FAV][GENERATION_FAV]];
 			}
@@ -889,7 +902,7 @@ canvas {
 		var left_corner = (type*99)+96
 		var top_corner = (gen*99)+99
 		if(gen == BOTTOM_ROWS) {
-			let click_ele = document.getElementById("box0_"+Math.min(type, MAX_BOX));
+			var click_ele = document.getElementById("box0_"+Math.min(type, MAX_BOX));
 			left_corner = click_ele.offsetLeft + 100;
 			top_corner = click_ele.offsetTop + 100;
 		}
@@ -908,7 +921,7 @@ canvas {
 				var mon_key = currently_previewing[pr_ind];
 				// if this mon is already in the box, put the remove option instead
 				var mon_data = keyToMonData(mon_key);
-				let tooltip = mon_data.form_data.name + (mon_data.is_fs ? " (female)" : "");
+				var tooltip = mon_data.form_data.name + (mon_data.is_fs ? " (female)" : "");
 				if(tooltip == "Alcremie" && gen == BOTTOM_ROWS && currently_selecting[1] >= ALCREMIE_MIN && currently_selecting[1] <= ALCREMIE_MAX)
 					tooltip = alcremieTooltip(mon_key, toppings);
 					if(type_scores) {
@@ -919,12 +932,12 @@ canvas {
 					tooltip = "Deselect " + tooltip;
 				}
 				else if(currently_selecting[1] == STARTER_COLUMN) {
-					let game = starterGame(mon_key, currently_selecting[0]);
+					var game = starterGame(mon_key, currently_selecting[0]);
 					if(game != "")
 						tooltip += " (" + game + ")";
 				}
 				else if(currently_selecting[0] == 0 && currently_selecting[1] == MYSTERY_BOX) {
-					let game = mdGame(mon_key);
+					var game = mdGame(mon_key);
 					if(game != "")
 						tooltip += " (" + game + ")";
 				}
@@ -940,7 +953,7 @@ canvas {
 					ele.id = "preview" + pr_ind;
 					ele.height = 96;
 					ele.width = 96;
-					let num = 0 + pr_ind;
+					var num = 0 + pr_ind;
 					ele.onclick = function() {pickMon(num)};
 					document.getElementById("preview-boxes").appendChild(ele);
 				}
@@ -1152,6 +1165,9 @@ canvas {
 		var canvas = document.getElementById("final");
 		var ctx = canvas.getContext("2d");
 		ctx.drawImage(document.getElementById('back'), 0, 0);
+		if(getCookie("goldBG")) {
+			ctx.drawImage(document.getElementById("gold-bg-cover"), 2178, 991);
+		}
 		// draw the pokemon
 		for(var g=0; g<=TYPE_FAV; g++) {
 			for(var t=1; t<=MAX_BOX; t++) {
@@ -1188,11 +1204,11 @@ canvas {
 			}
 			if(ele.classList.contains("clickable")) {
 				// make sure the custom is actually used
-				let index = other_order.indexOf(ele.id);
-				let picked = choices[BOTTOM_ROWS][index];
+				var index = other_order.indexOf(ele.id);
+				var picked = choices[BOTTOM_ROWS][index];
 				if(!picked) {
 					// draw a black box over this and skip the text;
-					let mon_box = document.getElementById("box"+BOTTOM_ROWS+"_"+index);
+					var mon_box = document.getElementById("box"+BOTTOM_ROWS+"_"+index);
 					ctx.fillStyle = "#000000";
 					ctx.fillRect(
 						mon_box.offsetLeft-2,
@@ -1343,6 +1359,34 @@ canvas {
 		}
 		writeSpindaCookie()
 	}
+	function switchFavBG() {
+		var is_gold = (getCookie("goldBG") == "true");
+		
+		if(is_gold) {
+			// remove the gold icon
+			deleteCookie("goldBG");
+			deactivateGoldBG();
+		}
+		else{
+			// add the gold icon
+			setCookie("goldBG", "true");
+			activateGoldBG();
+		}
+	}
+	function activateGoldBG() {
+		var btn = document.getElementById("btnFavBg");
+		btn.value = "Star BG";
+		
+		var ele = document.getElementById("gold-bg-cover");
+		ele.style.display = "block";
+	}
+	function deactivateGoldBG() {
+		var btn = document.getElementById("btnFavBg");
+		btn.value = "Gold BG";
+		
+		var ele = document.getElementById("gold-bg-cover");
+		ele.style.display = "none";
+	}
 
 	function calcTypes() {
 		var scores = {};
@@ -1365,7 +1409,7 @@ canvas {
 				var mon_types = rev_map[mon_name];
 				if(!mon_types)
 					continue;
-				for(let ty in mon_types)
+				for(var ty in mon_types)
 					scores[mon_types[ty]]++;
 			}
 		}
@@ -1479,7 +1523,7 @@ canvas {
 			var cval = decodeURIComponent(pair[2]);
 			var g = cookie_names.indexOf(cname);
 			if(cname == "gen0") {
-				let alt = updateZerogen(cval);
+				var alt = updateZerogen(cval);
 				if(alt != cval) {
 					setCookie("gen0", alt);
 					cval = alt;
@@ -1499,6 +1543,8 @@ canvas {
 			SYM_HEADERS = !SYM_HEADERS;
 			updateHeaders();
 		}
+		if(getCookie("goldBG"))
+			activateGoldBG();
 	}
 	function getCookieName(g) {
 		if(parseInt(g) < TYPE_FAV)
@@ -1508,10 +1554,10 @@ canvas {
 		return "spinda";
 	}
 	function updateZerogen(str) {
-		let ar = str.split(",");
+		var ar = str.split(",");
 		if(ar[0] == zerogen_vers)
 			return str;
-		let v = ar[0] || "1";
+		var v = ar[0] || "1";
 		switch(v) {
 			case "1":
 				// update to 2
@@ -1526,7 +1572,7 @@ canvas {
 		return ar.join(",");
 	}
 	function customize(ele) {
-		let str = prompt("Pick a title for this box:");
+		var str = prompt("Pick a title for this box:");
 		if(!str)
 			str = customizeTransl();
 		ele.innerHTML = str;
@@ -1537,7 +1583,7 @@ canvas {
 		}
 	}
 	function toggleHeaders() {
-		let select = document.getElementById("header-select")
+		var select = document.getElementById("header-select")
 		SYM_HEADERS = (select.value == "symbol");
 		if(!SYM_HEADERS) {
 			setCookie("textHeaders", true);
@@ -1547,15 +1593,15 @@ canvas {
 		updateHeaders();
 	}
 	function updateHeaders() {
-		for(let e in type_eles) {
-			let type = type_eles[e];
-			let element = document.getElementById(type);
+		for(var e in type_eles) {
+			var type = type_eles[e];
+			var element = document.getElementById(type);
 			if(SYM_HEADERS) {
 				element.innerHTML = '<img class="type-icon" src="./type_icons/' + type + '.png">';
 			}else{
-				let str = getTranslString(type);
-				let size = getTranslSize(type);
-				let html = '<div class="type-text"';
+				var str = getTranslString(type);
+				var size = getTranslSize(type);
+				var html = '<div class="type-text"';
 				if(size != "")
 					html += ' style="font-size:' + size + ';"';
 				html += '>' + str + '</div>';
@@ -1566,9 +1612,9 @@ canvas {
 
 	function initialize() {
 		buildSelectionBoxes();
-		let customs = ["Custom1", "Custom2", "Custom3"];
-		for(let c in customs) {
-			let alt = getCookie(customs[c]);
+		var customs = ["Custom1", "Custom2", "Custom3"];
+		for(var c in customs) {
+			var alt = getCookie(customs[c]);
 			if(alt) {
 				document.getElementById(customs[c]).innerText = alt;
 			}else{
@@ -1578,24 +1624,24 @@ canvas {
 		loadCookies();
 	}
 	function buildSelectionBoxes() {
-		let span = document.getElementById("selectionBoxes");
-		let bottom_placers = ["", "team-top team-left", "team-top team-mid", "team-top team-right", "team-bottom team-left", "team-bottom team-mid", "team-bottom team-right"];
-		for(let r=0; r<=TYPE_FAV; r++) {
-			let cmax = (r == 0 ? MAX_BOX : GENERATION_FAV);
-			for(let c=1; c<=cmax; c++) {
-				let placer = "gen-" + r + "-box type-" + c + "-box";
+		var span = document.getElementById("selectionBoxes");
+		var bottom_placers = ["", "team-top team-left", "team-top team-mid", "team-top team-right", "team-bottom team-left", "team-bottom team-mid", "team-bottom team-right"];
+		for(var r=0; r<=TYPE_FAV; r++) {
+			var cmax = (r == 0 ? MAX_BOX : GENERATION_FAV);
+			for(var c=1; c<=cmax; c++) {
+				var placer = "gen-" + r + "-box type-" + c + "-box";
 				if(r == TYPE_FAV)
 					placer = "fav-type" + "-box type-" + c + "-box";
 				if(r == 0 && c <= 6) {
 					placer = bottom_placers[c];
 				}else if(r == 0) {
-					let adj = c - 7;
-					let x = adj % 9;
-					let y = Math.floor(adj/9)+1;
+					var adj = c - 7;
+					var x = adj % 9;
+					var y = Math.floor(adj/9)+1;
 					placer = "bottom-row"+y+"-box bottom-box-"+x
 				}
 				
-				let box = document.createElement("img");
+				var box = document.createElement("img");
 				box.className = "selectionBox " + placer;
 				box.id = "box" + r + "_" + c;
 				box.height = "96"
@@ -1734,6 +1780,8 @@ Language: <select id="language-select" onchange="updateLang()">
 	Up/Down on the second box moves it Up/Down.
 </span>
 <input type="button" id="btnRandom" value="Randomize!" onclick="randomSpinda()"/>
+<input type="button" id="btnFavBg" value="Gold BG" onclick="switchFavBG()"/>
+<img src="/grid/old/favfav.png" id="gold-bg-cover">
 <span id="button-wrapper">
 <a id="downloader" download="download"></a>
 <br><input type="button" id="btnPrint" value="Download Image" onclick="drawFinal()" target="_blank"/>
@@ -1825,8 +1873,11 @@ Language: <select id="language-select" onchange="updateLang()">
 	• <a href="https://www.youtube.com/@retronc">RetroNC</a>: Dipplin, Raging Bolt, Okidogi, Zygarde Core & Cell<br>
 	• <a href="https://www.deviantart.com/aronousqui20">Aronousqui20</a>: Mega Feraligatr, Mega Darkrai (Eye)<br>
 	• <a href="https://x.com/DoveKyle">DoveKyle</a>, MyMarshlands, and <a href="https://www.youtube.com/@retronc">RetroNC</a>: Gen 9 Megas<br>
-	• <a href="https://modrinth.com/datapack/vivillon-pride-patterns">HexeChroma</a>: Pride Vivillon patterns; Sprites by Cajun.<br>
 	• <a href="https://www.deviantart.com/kingofthe-x-roads">KingOfThe-X-Roads</a>: Most other Gen 9 sprites.<br>
+	• Darq306: Peakychu, Mosslax, Professor Tangrowth, Smearguru<br>
+	• LeMechagon: Tinkmaster<br>
+	• Lykeron: Chef Dente<br>
+	• <a href="https://modrinth.com/datapack/vivillon-pride-patterns">HexeChroma</a>: Pride Vivillon patterns; Sprites by Cajun.<br>
 	• <a href="https://www.smogon.com/forums/threads/smogon-sprite-project.3647722/">Smogon Sprite Project</a> and <a href="https://github.com/PokeAPI/sprites/">PokeAPI</a>: Other Gen 6-9 sprites<br />
 	• If you want to support more code silliness, you can donate to my <s>caffeine addiction</s> <a href="https://ko-fi.com/cajun42">Ko-Fi</a>.<br />
 	<br>
