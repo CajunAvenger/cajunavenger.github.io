@@ -757,6 +757,7 @@ canvas {
 			if(gen != currently_selecting[0] || type != currently_selecting[1])
 				currently_filtering = null;
 		}
+		console.log(gen, type);
 		if(shinyCharm) {
 			toggleShiny(gen, type);
 			return;
@@ -1624,9 +1625,9 @@ canvas {
 	function buildSelectionBoxes() {
 		var span = document.getElementById("selectionBoxes");
 		var bottom_placers = ["", "team-top team-left", "team-top team-mid", "team-top team-right", "team-bottom team-left", "team-bottom team-mid", "team-bottom team-right"];
-		for(var r=0; r<=TYPE_FAV; r++) {
+		for(let r=0; r<=TYPE_FAV; r++) {
 			var cmax = (r == 0 ? MAX_BOX : GENERATION_FAV);
-			for(var c=1; c<=cmax; c++) {
+			for(let c=1; c<=cmax; c++) {
 				var placer = "gen-" + r + "-box type-" + c + "-box";
 				if(r == TYPE_FAV)
 					placer = "fav-type" + "-box type-" + c + "-box";
