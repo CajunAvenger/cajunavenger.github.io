@@ -71,11 +71,6 @@ From the [Smogon Sprite Projects](https://www.smogon.com/forums/threads/smogon-s
 * Substitute
 * Gen 6-8 Pokemon
 
-From GitHub submissions
-* Darq306 - Peakychu, Mosslax, Professor Tangrowth, Smearguru
-* LeMechagon - Tinkmaster
-* Lykeron - Chef Dente
-
 From Cajun (that's me)
 * Shadow Mewtwo
 * Shadow Lugia
