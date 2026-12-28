@@ -1169,7 +1169,7 @@ function remodeArrays() {
 		for(let k in categoryMap[a]) {
 			if(MODE.SITE >= categoryMap[a][k]) {
 				arrays[a].push(k);
-				if(MODE.SITE == MODE.SILLY && keyToMonData(k).is_fs) {
+				if(MODE.SITE == MODE.SILLY && keyToMonData(k).form_data.fs) {
 					alt = k + "_female";
 					if(a == "GrassGirl")
 						alt = k.replace("_female", "")
@@ -1178,7 +1178,30 @@ function remodeArrays() {
 			}
 		}
 	}
-	
+	// femme on the others
+	let femmable_arrays = ["Eevee", "Fossil", "Regional", "Baby", "NewEvolution", "MysteryDungeon"];
+	for(let a in femmable_arrays) {
+		var ar = arrays[femmable_arrays[a]];
+		var replace = [];
+		for(let a in ar) {
+			var key = ar[a];
+			var mon_data = keyToMonData(key);
+			var form_data = mon_data.form_data;
+			
+			// skip female
+			// add others
+			// continue if not silly Mode
+			// add fem in silly mode
+			if(mon_data.is_fs)
+				continue;
+			replace.push(key);
+			if(MODE.SITE != MODE.SILLY)
+				continue;
+			if(form_data.fs)
+				replace.push(key + "_female")
+		}
+		arrays[femmable_arrays[a]] = replace;
+	}
 	for(let g in arrays.Starter) {
 		let pull_from = starterLayout[g];
 		for(let p in pull_from) {
