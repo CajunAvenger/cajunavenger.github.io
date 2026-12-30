@@ -759,7 +759,6 @@ canvas {
 			if(gen != currently_selecting[0] || type != currently_selecting[1])
 				currently_filtering = null;
 		}
-		console.log(gen, type);
 		if(shinyCharm) {
 			toggleShiny(gen, type);
 			return;
@@ -954,7 +953,7 @@ canvas {
 					ele.id = "preview" + pr_ind;
 					ele.height = 96;
 					ele.width = 96;
-					var num = 0 + pr_ind;
+					let num = 0 + pr_ind;
 					ele.onclick = function() {pickMon(num)};
 					document.getElementById("preview-boxes").appendChild(ele);
 				}
