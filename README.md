@@ -48,6 +48,7 @@ From [RetroNC](https://www.deviantart.com/retronc)
 * Dipplin
 * Raging Bolt
 * Okidogi
+* Rotom Dex, Rotomi
 * Zygarde Cell, Core
 * Megas: Barbaracle, Baxcalibur, Chandelure, Chesnaught, Chimecho, Clefable, Crabominalbe, Darkrai, Delphox, Dragalge, Dragonite, Eelektross, Emboar, Falinks, Floette, Froslass, Glimmora, Golurk, Greninja, Heatran, Lucario-Z, Malamar, Meganium, Megearna, Pyroar, Raichu-Y, Scolipede, Scovillian, Scrafty, Skarmory, Starmie, Tatsugiri, Zeraora, Zygarde
 
@@ -65,7 +66,7 @@ From [Smogon Community Sprite Project](https://docs.google.com/spreadsheets/d/1M
 * Blaquaza - Lokix, Mega Victreeel
 * Mintly - Surfing Gholdengo
 * Travis - Palafin Hero, Tinkatink, Tinkatuff, Tinkaton
-* [KingOfThe-X-Roads](https://www.deviantart.com/kingofthe-x-roads) - Most other Gen 9 sprites.
+* [KingOfThe-X-Roads](https://www.deviantart.com/kingofthe-x-roads) - DJ Rotom, Most other Gen 9 sprites.
 
 From the [Smogon Sprite Projects](https://www.smogon.com/forums/threads/smogon-sprite-project.3647722/) and [PokeAPI](https://github.com/PokeAPI/sprites)
 * Substitute
